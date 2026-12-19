@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL REEM | حجوزات اسطبلات الريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b090a;
+      --card: #161214;
+      --card-2: #1f191c;
+      --burgundy: #541328;
+      --burgundy-dark: #3a0d1c;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f2f0;
+      --muted: #b3a8ad;
+      --green: #16a34a;
+      --border: rgba(212, 175, 55, 0.28);
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #2a0c16 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 44px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 18px 20px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      margin-bottom: 18px;
+    }
+
+    .emblem {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1.5px solid var(--gold);
+    }
+
+    .hero h1 {
+      color: var(--gold);
+      font-size: 2rem;
+      letter-spacing: 3px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero .sub-en {
+      font-size: 0.82rem;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .hero .sub-ar {
+      font-size: 0.98rem;
+      color: var(--text);
+      opacity: 0.95;
+      margin-bottom: 14px;
+    }
+
+    .hero-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Horses Grid */
+    .horses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .horses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .horse-card {
+      background: var(--card-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+      position: relative;
+    }
+
+    .horse-card:hover {
+      border-color: var(--gold);
+    }
+
+    .horse-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25);
+    }
+
+    .horse-frame {
+      width: 100%;
+      height: 76px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #271e22, #171214);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .horse-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .horse-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      min-height: 34px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      opacity: 0;
+      transition: 0.2s ease;
+    }
+
+    .horse-card.selected .badge {
+      opacity: 1;
+    }
+
+    /* Duration Radio Cards */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .radio-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .radio-card input {
+      accent-color: var(--gold);
+      width: 18px;
+      height: 18px;
+      margin-left: 10px;
+    }
+
+    .radio-left {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .price-tag {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* Experience Chips */
+    .chips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--card-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .chip.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: #fff;
+    }
+
+    /* Time Slots */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .slot-btn {
+      background: var(--card-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 6px;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .slot-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .slot-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+    }
+
+    /* Inputs */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"] {
+      width: 100%;
+      background: var(--card-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    /* Notes / Policy Card */
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #e4dce0;
+    }
+
+    .policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .policy-dot {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Summary Box */
+    .summary {
+      background: #120d10;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.94rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      padding-top: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .summary-label {
+      color: var(--muted);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .success-toast {
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-email {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .btn-email:hover {
+      background: #e9e4dc;
+    }
+
+    .btn-copy-wa {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-copy-wa:hover {
+      background: #15803d;
+    }
+
+    /* History */
+    .history-item {
+      background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .history-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold);
+    }
+
+    .empty-history {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 18px;
+      padding: 12px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="emblem">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14.5 7.5L20 8.5L16 12.5L17 18L12 15.2L7 18L8 12.5L4 8.5L9.5 7.5L12 2Z" />
+        </svg>
+      </div>
+      <h1>AL REEM</h1>
+      <div class="sub-en">EQUESTRIAN CENTER</div>
+      <div class="sub-ar">حجوزات الخيل في اسطبلات الريم</div>
+      <div class="hero-pills">
+        <span class="pill">يومياً 8:00 ص – 8:00 م</span>
+        <span class="pill">مناسب لجميع المستويات</span>
+        <span class="pill">حجز مبدئي سريع</span>
+      </div>
+    </header>
+
+    <!-- Horse Selection -->
+    <section class="card">
+      <div class="section-title">1. اختر حصانك</div>
+      <div class="horses-grid" id="horsesGrid">
+        <div class="horse-card selected" data-horse="رعد">
+          <div class="horse-frame">🐎</div>
+          <div class="horse-name">رعد</div>
+          <div class="horse-desc">هادئ ومثالي للمبتدئين وجولات الاسترخاء</div>
+          <span class="badge">مختار</span>
+        </div>
+        <div class="horse-card" data-horse="باهي">
+          <div class="horse-frame">🐴</div>
+          <div class="horse-name">باهي</div>
+          <div class="horse-desc">متوازن ومناسب للمتدربين والمسارات الطويلة</div>
+          <span class="badge">مختار</span>
+        </div>
+        <div class="horse-card" data-horse="مهيب">
+          <div class="horse-frame">🏇</div>
+          <div class="horse-name">مهيب</div>
+          <div class="horse-desc">نشيط وقوي ومخصص للخيّالة ذوي الخبرة</div>
+          <span class="badge">مختار</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Duration & Price -->
+    <section class="card">
+      <div class="section-title">2. مدة الحجز والمسار</div>
+      <div class="options-list" id="durationList">
+        <label class="radio-card" data-duration="45 دقيقة" data-price="15">
+          <span class="radio-left">
+            <input type="radio" name="duration" value="45 دقيقة" data-price="15" />
+            45 دقيقة
+          </span>
+          <span class="price-tag">15 دينار</span>
+        </label>
+        <label class="radio-card selected" data-duration="ساعة ونصف" data-price="25">
+          <span class="radio-left">
+            <input type="radio" name="duration" value="ساعة ونصف" data-price="25" checked />
+            ساعة ونصف
+          </span>
+          <span class="price-tag">25 دينار</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="card">
+      <div class="section-title">3. مستوى الخبرة</div>
+      <div class="chips-grid" id="expGrid">
+        <div class="chip selected" data-exp="جديد / فريش">جديد / فريش</div>
+        <div class="chip" data-exp="متدرب">متدرب</div>
+        <div class="chip" data-exp="خيّال">خيّال</div>
+      </div>
+    </section>
+
+    <!-- Date & Time Slots -->
+    <section class="card">
+      <div class="section-title">4. التاريخ والوقت</div>
+      <div class="field">
+        <label for="bookingDate">اختر تاريخ الحجز</label>
+        <input type="date" id="bookingDate" required />
+      </div>
+      <div class="field">
+        <label>اختر الوقت المتاح</label>
+        <div class="slots-grid" id="slotsGrid">
+          <button type="button" class="slot-btn" data-time="8:00 ص">8:00 ص</button>
+          <button type="button" class="slot-btn" data-time="10:00 ص">10:00 ص</button>
+          <button type="button" class="slot-btn" data-time="12:00 م">12:00 م</button>
+          <button type="button" class="slot-btn selected" data-time="4:00 م">4:00 م</button>
+          <button type="button" class="slot-btn" data-time="6:00 م">6:00 م</button>
+          <button type="button" class="slot-btn" data-time="8:00 م">8:00 م</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Details -->
+    <section class="card">
+      <div class="section-title">5. معلومات الزبون</div>
+      <div class="field">
+        <label for="customerName">الاسم (اختياري)</label>
+        <input type="text" id="customerName" placeholder="أدخل اسمك" />
+      </div>
+      <div class="field">
+        <label for="customerPhone">رقم الهاتف (مطلوب) *</label>
+        <input type="tel" id="customerPhone" placeholder="مثال: 07XXXXXXXX" required />
+      </div>
+    </section>
+
+    <!-- Booking Policy & Notes -->
+    <section class="card">
+      <div class="section-title">إرشادات وملاحظات مهمة قبل الحجز</div>
+      <ul class="policy-list">
+        <li><span class="policy-dot">•</span><span>يرجى الحضور قبل موعد الحجز بـ <strong>10 دقائق</strong> للاستعداد.</span></li>
+        <li><span class="policy-dot">•</span><span>يُنصح بارتداء حذاء رياضي أو حذاء مغلق ومريح لركوب الخيل.</span></li>
+        <li><span class="policy-dot">•</span><span>هذا الطلب <strong>مبدئي</strong> ولا يُعتبر مؤكداً إلا بعد موافقة صاحب الإسطبل.</span></li>
+        <li><span class="policy-dot">•</span><span>بعد الموافقة، يمكن تأكيد الحجز عبر تحويل عربون بـ <strong>CliQ</strong> عند التنسيق مع الإسطبل.</span></li>
+      </ul>
+    </section>
+
+    <!-- Live Summary & Actions -->
+    <section class="card">
+      <div class="section-title">ملخص طلب الحجز</div>
+      <div class="summary">
+        <div class="summary-row">
+          <span class="summary-label">الحصان</span>
+          <span id="sumHorse">رعد</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">المدة</span>
+          <span id="sumDuration">ساعة ونصف</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">مستوى الخبرة</span>
+          <span id="sumExp">جديد / فريش</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">التاريخ والوقت</span>
+          <span id="sumDateTime">—</span>
+        </div>
+        <div class="summary-row">
+          <span>السعر الإجمالي</span>
+          <span id="sumPrice">25 دينار</span>
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="btn-group">
+        <button class="btn btn-email" id="sendEmailBtn">إرسال طلب الحجز بالإيميل</button>
+        <button class="btn btn-copy-wa" id="copyWaBtn">نسخ رسالة الحجز لإرسالها واتساب</button>
+      </div>
+      <div class="success-toast" id="copyToast">تم نسخ رسالة الحجز بنجاح! أرسلها الآن عبر واتساب إلى <strong>+962 7 7789 0457</strong></div>
+    </section>
+
+    <!-- History -->
+    <section class="card">
+      <div class="section-title">طلباتك السابقة</div>
+      <div id="historyList"></div>
+    </section>
+
+    <footer>
+      <div><strong>AL REEM EQUESTRIAN CENTER</strong> — اسطبلات الريم</div>
+      <div>هاتف / واتساب: +962 7 7789 0457 | dawdalrwashdh5@gmail.com</div>
+    </footer>
+  </div>
+
+  <script>
+    const OWNER_EMAIL = "dawdalrwashdh5@gmail.com";
+    const OWNER_PHONE_DISPLAY = "+962 7 7789 0457";
+
+    let state = {
+      horse: "رعد",
+      duration: "ساعة ونصف",
+      price: 25,
+      experience: "جديد / فريش",
+      time: "4:00 م"
+    };
+
+    const dateInput = document.getElementById("bookingDate");
+    const nameInput = document.getElementById("customerName");
+    const phoneInput = document.getElementById("customerPhone");
+    const errorMsg = document.getElementById("errorMsg");
+    const copyToast = document.getElementById("copyToast");
+
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.value = today;
+    dateInput.min = today;
+
+    function updateSummary() {
+      document.getElementById("sumHorse").textContent = state.horse;
+      document.getElementById("sumDuration").textContent = state.duration;
+      document.getElementById("sumExp").textContent = state.experience;
+      document.getElementById("sumPrice").textContent = state.price + " دينار";
+      document.getElementById("sumDateTime").textContent = (dateInput.value || "—") + " | " + state.time;
+    }
+
+    // Horse selection
+    document.querySelectorAll(".horse-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".horse-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        state.horse = card.dataset.horse;
+        updateSummary();
+      });
+    });
+
+    // Duration selection
+    document.querySelectorAll(".radio-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".radio-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        card.querySelector("input").checked = true;
+        state.duration = card.dataset.duration;
+        state.price = Number(card.dataset.price);
+        updateSummary();
+      });
+    });
+
+    // Experience selection
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        state.experience = chip.dataset.exp;
+        updateSummary();
+      });
+    });
+
+    // Time slot selection
+    document.querySelectorAll(".slot-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.time = btn.dataset.time;
+        updateSummary();
+      });
+    });
+
+    dateInput.addEventListener("change", updateSummary);
+
+    function validateForm() {
+      const phone = phoneInput.value.trim();
+      if (!dateInput.value) {
+        showError("يرجى اختيار تاريخ الحجز.");
+        return false;
+      }
+      if (phone.length < 9) {
+        showError("يرجى إدخال رقم هاتف صحيح.");
+        return false;
+      }
+      errorMsg.style.display = "none";
+      return true;
+    }
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.style.display = "block";
+    }
+
+    function buildBookingData() {
+      return {
+        horse: state.horse,
+        duration: state.duration,
+        price: state.price,
+        experience: state.experience,
+        date: dateInput.value,
+        time: state.time,
+        name: nameInput.value.trim() || "غير محدد",
+        phone: phoneInput.value.trim()
+      };
+    }
+
+    function buildMessage(data) {
+      return [
+        "طلب حجز جديد - اسطبلات الريم (AL REEM)",
+        "------------------------",
+        "الحصان: " + data.horse,
+        "المدة: " + data.duration,
+        "السعر: " + data.price + " دينار",
+        "مستوى الخبرة: " + data.experience,
+        "التاريخ: " + data.date,
+        "الوقت: " + data.time,
+        "اسم الزبون: " + data.name,
+        "رقم الهاتف: " + data.phone
+      ].join("\n");
+    }
+
+    function saveBooking(data) {
+      const history = JSON.parse(localStorage.getItem("alreem_bookings") || "[]");
+      history.unshift(data);
+      localStorage.setItem("alreem_bookings", JSON.stringify(history.slice(0, 10)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const history = JSON.parse(localStorage.getItem("alreem_bookings") || "[]");
+      if (history.length === 0) {
+        list.innerHTML = '<div class="empty-history">لا توجد طلبات سابقة بعد.</div>';
+        return;
+      }
+      list.innerHTML = history.map(item => `
+        <div class="history-item">
+          <div><strong>${item.horse}</strong> — ${item.duration} (${item.price} دينار)</div>
+          <div>${item.date} | ${item.time} | ${item.experience}</div>
+          <div>الهاتف: ${item.phone}</div>
+          <span class="status-pill">بانتظار موافقة صاحب الإسطبل</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("sendEmailBtn").addEventListener("click", () => {
+      if (!validateForm()) return;
+      const data = buildBookingData();
+      saveBooking(data);
+      const subject = encodeURIComponent("طلب حجز جديد - اسطبلات الريم (" + data.horse + ")");
+      const body = encodeURIComponent(buildMessage(data));
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("copyWaBtn").addEventListener("click", async () => {
+      if (!validateForm()) return;
+      const data = buildBookingData();
+      saveBooking(data);
+      const message = buildMessage(data);
+      try {
+        await navigator.clipboard.writeText(message);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = message;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      copyToast.style.display = "block";
+      setTimeout(() => {
+        copyToast.style.display = "none";
+      }, 6000);
+    });
+
+    updateSummary();
+    renderHistory();
+  </script>
+</body>
+</html>
